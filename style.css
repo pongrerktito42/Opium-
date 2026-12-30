@@ -1,0 +1,383 @@
+:root {
+  --bg: #f6f1e7;
+  --card: #fffdf9;
+  --ink: #3a2f2a;
+  --accent: #7a1f2b;
+  --gold: #c9a25d;
+  --soft: #ece3d5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #fffaf0, var(--bg));
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+}
+
+.step {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+.step.active {
+  display: flex;
+}
+
+/* หน้าซองจดหมาย */
+.envelope-stage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  place-items: center;
+  padding-top: 52px;
+}
+
+.paper-popup {
+  position: absolute;
+  top: 6px;
+  width: 78%;
+  background: var(--card);
+  border: 1px solid rgba(201, 162, 93, 0.45);
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(58, 47, 42, 0.14);
+  transform: translateY(56px) scale(0.92);
+  opacity: 0;
+  z-index: 1;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.paper-popup.pop {
+  transform: translateY(-28px) scale(1);
+  opacity: 1;
+}
+
+.popup-tag {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.popup-text {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.envelope-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(58, 47, 42, 0.18);
+  transition: transform 0.45s ease;
+}
+
+.envelope-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.envelope-card.opening {
+  transform: translateY(14px) scale(0.97);
+}
+
+.wave-ring {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wave-ring.burst {
+  animation: wavePulse 0.9s ease-out forwards;
+}
+
+@keyframes wavePulse {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+
+/* การ์ดทั่วไป */
+.card {
+  width: 100%;
+  background: var(--card);
+  border-radius: 22px;
+  padding: 32px 24px;
+  box-shadow: 0 18px 40px rgba(58, 47, 42, 0.12);
+  border: 1px solid rgba(122, 31, 43, 0.12);
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(122, 31, 43, 0.1);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 12px 0 8px;
+  font-size: 22px;
+}
+
+.msg-content {
+  margin: 10px 0 10px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  line-height: 1.65;
+  font-weight: 600;
+}
+
+.msg-big {
+  font-size: 38px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.actions {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* แกลเลอรี 50 รูป */
+.gallery-card {
+  padding: 20px;
+  text-align: left;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gallery-hint {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #6b5c54;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.gallery-item {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ede4d6;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* หน้าพลุ */
+#step-fireworks.active {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at bottom, #1c1220, #09060d);
+  color: #fff;
+  z-index: 20;
+  padding: 20px;
+}
+
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fireworks-overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  background: rgba(20, 12, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  padding: 28px 24px;
+  border-radius: 22px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.fireworks-overlay .badge {
+  background: rgba(201, 162, 93, 0.2);
+  color: #f3d28e;
+}
+
+.corner-next-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.92);
+  color: #3a2f2a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* หน้าสุดท้าย */
+.finale-card {
+  padding: 14px;
+}
+
+.finale-card img {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+}
+
+/* Lightbox ดูรูปเต็มจอ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 8, 0.92);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 82vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.lb-close,
+.lb-nav {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.lb-close {
+  top: 18px;
+  right: 18px;
+}
+
+.lb-prev {
+  left: 16px;
+}
+
+.lb-next {
+  right: 16px;
+}
+
+.lb-count {
+  position: absolute;
+  bottom: 18px;
+  color: #fff;
+  font-size: 14px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

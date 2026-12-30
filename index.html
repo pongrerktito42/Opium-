@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="bgMusic" src="assets/bg-music.mp3" loop></audio>
+
+  <main class="app">
+    <!-- หน้า 1: ซองจดหมาย -->
+    <section class="step active" id="step-envelope">
+      <div class="envelope-stage">
+        <div class="paper-popup" id="paperPopup">
+          <p class="popup-tag">For You</p>
+          <p class="popup-text">มีข้อความส่งถึงเธอ...</p>
+        </div>
+
+        <div class="envelope-card" id="envelopeCard">
+          <img src="assets/envelope.jpg" alt="ซองจดหมาย" />
+          <div class="wave-ring" id="waveRing"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="openBtn" type="button">เปิด</button>
+    </section>
+
+    <!-- หน้า 2: ช่วงข้อความ -->
+    <section class="step" id="step-messages">
+      <div class="card">
+        <div class="msg-content" id="msgContent"></div>
+        <div class="actions" id="msgActions"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 3: แกลเลอรีรูปภาพ 50 รูป + เพลงคลอ -->
+    <section class="step" id="step-gallery">
+      <div class="card gallery-card">
+        <div class="gallery-header">
+          <div>
+            <span class="badge">Our Memories (50 Photos)</span>
+            <h2>รวมภาพความทรงจำของเรา</h2>
+          </div>
+          <button class="btn-secondary btn-sm" id="toggleMusicBtn" type="button">เล่นเพลง</button>
+        </div>
+
+        <p class="gallery-hint">เลื่อนดูหรือแตะที่รูปเพื่อขยายเต็มจอได้เลยนะ</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <div class="actions">
+          <button class="btn-primary" id="toFireworksBtn" type="button">ไปหน้าจุดพลุเฉลิมฉลอง</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- หน้า 4: พลุเฉลิมฉลอง -->
+    <section class="step" id="step-fireworks">
+      <canvas id="fireworksCanvas"></canvas>
+
+      <div class="fireworks-overlay" id="fireworksOverlay">
+        <span class="badge">Special Moment</span>
+        <h2>พร้อมฉลองปีใหม่ด้วยกันหรือยัง?</h2>
+        <div class="actions">
+          <button class="btn-primary" id="launchFireworksBtn" type="button">กดจุดพลุเฉลิมฉลอง</button>
+        </div>
+      </div>
+
+      <button class="btn-secondary corner-next-btn hidden" id="toFinaleBtn" type="button">ไปหน้าสุดท้าย</button>
+    </section>
+
+    <!-- หน้า 5: Happy New Year 2027 -->
+    <section class="step" id="step-finale">
+      <div class="card finale-card">
+        <img src="assets/ny2027.jpg" alt="Happy New Year 2027" />
+        <div class="actions">
+          <button class="btn-secondary" id="replayBtn" type="button">ดูใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox สำหรับกดดูรูปทีละรูป -->
+  <div class="lightbox hidden" id="lightbox">
+    <button class="lb-close" id="lbClose" type="button">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button">&#10094;</button>
+    <img id="lbImg" src="" alt="ภาพความทรงจำ" />
+    <button class="lb-nav lb-next" id="lbNext" type="button">&#10095;</button>
+    <span class="lb-count" id="lbCount">1 / 50</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
